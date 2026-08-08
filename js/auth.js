@@ -5,7 +5,7 @@ import { llamarApi } from './api.js';
 import { obtenerIdTokenGuardado, guardarIdToken, borrarIdToken } from './session.js';
 import { borrarTodoLocal, guardarMetadato, obtenerMetadato } from './db.js';
 
-export const GIS_CLIENT_ID = 'REEMPLAZA_CON_TU_CLIENT_ID.apps.googleusercontent.com';
+export const GIS_CLIENT_ID = '772700311098-mg7am75u87cc7h7e5t25cjnuarb1r77u.apps.googleusercontent.com';
 
 const HORAS_SESION_OFFLINE = 12;
 
