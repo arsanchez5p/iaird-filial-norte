@@ -243,4 +243,3 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .marca-fallback { transition: opacity 120ms ease; }
 .logo-login { width: 88px; height: 88px; border-radius: 16px; font-size: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
 .logo-barra { width: 32px; height: 32px; border-radius: 6px; font-size: 0.75rem; }
-.pantalla-login img.logo { display: none; }
