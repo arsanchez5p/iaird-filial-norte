@@ -207,3 +207,40 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .oculto { display: none !important; }
 .texto-pequeno { font-size: 0.78rem; color: var(--gris-medio); }
 .separador { height: 1px; background: var(--gris-borde); margin: 14px 0; }
+
+/* --- Gráficos nativos v1.0.4 --- */
+.zona-graficos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 1050px) { .zona-graficos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.grafico-card { overflow: hidden; min-height: 220px; }
+.grafico-barras { display: flex; flex-direction: column; gap: 12px; }
+.barra-fila { display: flex; flex-direction: column; gap: 5px; }
+.barra-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.barra-etiqueta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.82rem; color: var(--texto-principal); }
+.barra-valor { flex-shrink: 0; font-size: 0.82rem; color: var(--azul-oscuro); }
+.barra-pista { height: 11px; border-radius: 999px; background: var(--gris-claro); overflow: hidden; border: 1px solid var(--gris-borde); }
+.barra-relleno { height: 100%; border-radius: inherit; background: var(--color-barra, var(--azul-medio)); transition: width 220ms ease; }
+.grafico-linea { width: 100%; height: auto; min-height: 210px; display: block; overflow: visible; }
+.linea-eje { stroke: var(--gris-borde); stroke-width: 1.5; }
+.linea-serie { fill: none; stroke: var(--azul-medio); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.linea-punto { fill: var(--blanco); stroke: var(--azul-medio); stroke-width: 4; }
+.linea-texto-valor { fill: var(--azul-oscuro); font-size: 12px; font-weight: 700; }
+.linea-texto-eje { fill: var(--gris-medio); font-size: 11px; }
+.grafico-dona-layout { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; min-height: 190px; }
+.grafico-dona { width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.grafico-dona-centro { width: 104px; height: 104px; border-radius: 50%; background: var(--blanco); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--gris-borde); }
+.grafico-dona-centro strong { font-size: 1.55rem; color: var(--azul-oscuro); }
+.grafico-dona-centro span { font-size: 0.72rem; color: var(--gris-medio); }
+.grafico-leyenda { display: flex; flex-direction: column; gap: 9px; min-width: 180px; }
+.leyenda-item { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 8px; font-size: 0.8rem; }
+.leyenda-color { width: 10px; height: 10px; border-radius: 3px; background: var(--color-leyenda); }
+.leyenda-texto { color: var(--texto-principal); }
+
+/* --- Marca visual / fallback de logo v1.0.4 --- */
+.marca-visual { position: relative; display: inline-grid; place-items: center; overflow: hidden; background: var(--blanco); color: var(--azul-oscuro); font-weight: 800; letter-spacing: -0.06em; flex-shrink: 0; }
+.marca-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--blanco); padding: 5%; opacity: 0; transition: opacity 120ms ease; }
+.marca-visual.con-logo img { opacity: 1; }
+.marca-visual.con-logo .marca-fallback { opacity: 0; }
+.marca-fallback { transition: opacity 120ms ease; }
+.logo-login { width: 88px; height: 88px; border-radius: 16px; font-size: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.logo-barra { width: 32px; height: 32px; border-radius: 6px; font-size: 0.75rem; }
+.pantalla-login img.logo { display: none; }
