@@ -2,7 +2,7 @@
 // para que la PWA sea instalable y abra sin conexión. NUNCA cachea peticiones al backend
 // (Apps Script) porque esas respuestas contienen datos privados: se excluyen explícitamente.
 
-const VERSION_CACHE = 'iaird-shell-v1.0.1'; // incrementar en cada release mayor (ver docs/README.md)
+const VERSION_CACHE = 'iaird-shell-v1.0.3'; // incrementar en cada release mayor (ver docs/README.md)
 
 const ARCHIVOS_SHELL = [
   './',
