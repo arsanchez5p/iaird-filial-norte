@@ -3,6 +3,7 @@
 import { actualizarEstado, obtenerEstado, suscribirse } from './state.js';
 import { inicializarBotonGoogle, validarSesionConBackend, obtenerSesionOfflineValida, cerrarSesion, obtenerIdTokenGuardado } from './auth.js';
 import { llamarApi } from './api.js';
+import { borrarIdToken, idTokenExpirado, milisegundosHastaExpirar } from './session.js';
 import { elemento, mostrarToast } from './utils.js';
 import {
   reemplazarAuditoresLocal, reemplazarMembresiasLocal, guardarCatalogosLocal,
@@ -17,6 +18,9 @@ import * as Comunicaciones from './comunicaciones.js';
 import * as Admin from './admin.js';
 
 let sincronizando = false;
+let temporizadorExpiracionSesion = null;
+let vigilanciaSesionInstalada = false;
+let cerrandoPorExpiracion = false;
 
 document.addEventListener('DOMContentLoaded', iniciar);
 
@@ -114,6 +118,7 @@ function montarAppPrincipal(raiz) {
     document.getElementById('aviso-offline')?.classList.toggle('oculto', estado.enLinea);
   });
 
+  activarVigilanciaSesion();
   cargarCatalogosLocalesYSincronizar();
   window.addEventListener('online', () => {
     if (!obtenerIdTokenGuardado()) {
@@ -138,6 +143,7 @@ async function cargarCatalogosLocalesYSincronizar() {
 
 /** Sincroniza una instantánea completa y reemplaza la copia local para evitar registros obsoletos. */
 async function sincronizarAhora() {
+  if (manejarSesionExpiradaSiCorresponde()) return;
   if (sincronizando || !navigator.onLine) return;
   sincronizando = true;
   try {
@@ -158,6 +164,68 @@ async function sincronizarAhora() {
   } finally {
     sincronizando = false;
   }
+}
+
+
+/**
+ * Vigila la expiración del ID Token sin borrar la copia offline del directorio.
+ * El backend continúa siendo la autoridad que valida la identidad y los roles.
+ */
+function activarVigilanciaSesion() {
+  if (temporizadorExpiracionSesion) {
+    clearTimeout(temporizadorExpiracionSesion);
+    temporizadorExpiracionSesion = null;
+  }
+
+  if (manejarSesionExpiradaSiCorresponde()) return;
+
+  const faltan = milisegundosHastaExpirar();
+  if (faltan > 0) {
+    // Un pequeño margen positivo evita disparar antes del instante real de exp.
+    temporizadorExpiracionSesion = setTimeout(
+      manejarSesionExpiradaSiCorresponde,
+      Math.max(1000, faltan + 250)
+    );
+  }
+
+  // Los navegadores pueden pausar temporizadores cuando la pestaña queda en
+  // segundo plano. Al volver, comprobamos inmediatamente la vigencia.
+  if (!vigilanciaSesionInstalada) {
+    vigilanciaSesionInstalada = true;
+    window.addEventListener('focus', manejarSesionExpiradaSiCorresponde);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') manejarSesionExpiradaSiCorresponde();
+    });
+  }
+}
+
+/**
+ * Si la sesión venció, elimina solo la credencial efímera, conserva IndexedDB
+ * y devuelve al acceso con un mensaje claro. Devuelve true cuando actuó.
+ */
+function manejarSesionExpiradaSiCorresponde() {
+  const token = obtenerIdTokenGuardado();
+  if (!token || !idTokenExpirado(0, token) || cerrandoPorExpiracion) return false;
+
+  cerrandoPorExpiracion = true;
+  if (temporizadorExpiracionSesion) {
+    clearTimeout(temporizadorExpiracionSesion);
+    temporizadorExpiracionSesion = null;
+  }
+
+  borrarIdToken();
+  actualizarEstado({ sesion: null, modoOffline: false });
+  mostrarToast('Tu sesión ha expirado. Inicia sesión nuevamente para continuar.', 'info');
+
+  // No usamos cerrarSesion(): esa función borra IndexedDB por seguridad al
+  // cerrar sesión manualmente. En una expiración automática conservamos la
+  // copia offline para que el usuario no tenga que resincronizar todo.
+  setTimeout(() => {
+    window.location.hash = '';
+    window.location.reload();
+  }, 900);
+
+  return true;
 }
 
 function registrarServiceWorker() {
