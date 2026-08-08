@@ -43,8 +43,9 @@ async function iniciar() {
 }
 
 function montarPantallaLogin(raiz) {
+  const marcaLogin = crearMarcaVisual('logo logo-login', 'Logo IAIRD Filial Norte');
   const pantalla = elemento('div', { class: 'pantalla-login' }, [
-    elemento('img', { class: 'logo', src: 'icons/icon-192.png', alt: 'Logo IAIRD Filial Norte', onerror: (e) => { e.target.style.opacity = 0.4; } }),
+    marcaLogin,
     elemento('h1', {}, 'Base de Datos — IAIRD Filial Norte'),
     elemento('p', {}, navigator.onLine ? 'Acceso privado y exclusivo para usuarios autorizados del IAIRD Filial Norte.' : 'No hay conexión y no existe una sesión offline válida en este dispositivo.'),
     elemento('div', { id: 'boton-google' })
@@ -61,12 +62,31 @@ function montarPantallaLogin(raiz) {
   });
 }
 
+
+/**
+ * Usa el logo oficial cuando exista icons/logo-iaird.png. Mientras no esté
+ * cargado, muestra un monograma limpio para evitar el ícono roto.
+ */
+function crearMarcaVisual(clase, alt) {
+  const contenedor = elemento('span', { class: `marca-visual ${clase}` }, [
+    elemento('span', { class: 'marca-fallback', 'aria-hidden': 'true' }, 'IA')
+  ]);
+  const img = elemento('img', {
+    src: 'icons/logo-iaird.png',
+    alt,
+    onload: () => contenedor.classList.add('con-logo'),
+    onerror: () => img.remove()
+  });
+  contenedor.prepend(img);
+  return contenedor;
+}
+
 function montarAppPrincipal(raiz) {
   const sesion = obtenerEstado().sesion;
 
   const barraSuperior = elemento('div', { class: 'barra-superior' }, [
     elemento('div', { class: 'marca' }, [
-      elemento('img', { src: 'icons/icon-192.png', alt: '', onerror: (e) => e.target.remove() }),
+      crearMarcaVisual('logo-barra', ''),
       elemento('span', {}, 'IAIRD Filial Norte')
     ]),
     elemento('div', { class: 'usuario' }, [
