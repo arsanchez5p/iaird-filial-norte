@@ -2,7 +2,7 @@
 
 import { obtenerIdTokenGuardado } from './session.js';
 
-export const URL_API = 'https://script.google.com/macros/s/REEMPLAZA_CON_TU_ID_DE_IMPLEMENTACION/exec';
+export const URL_API = 'https://script.google.com/macros/s/AKfycbzaoWsDkyf7fDgdTR7CkBppaz15NfwatcaWHqpJY9OKxACRWdnN4FjrZcb9iwwNu0W8pA/exec';
 const REINTENTOS_MAXIMOS = 2;
 const TIMEOUT_MS = 20000;
 
